@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Redirecting…</title>
+  </head>
+  <body>
+    <p>Redirecting to <a href="https://aryankap.com">aryankap.com</a>…</p>
+    <script>
+      const target = new URL(location.href);
+      target.protocol = "https:";
+      target.hostname = "aryankap.com";
+      location.replace(target.href);
+    </script>
+  </body>
+</html>
