@@ -1,5 +1,6 @@
 node_modules/
 .astro/
 dist/
+.next/
 .env
 .env.*
