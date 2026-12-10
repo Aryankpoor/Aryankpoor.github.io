@@ -1,0 +1,291 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/space-grotesk';
+import '../styles/site.css';
+import { Plus, MapPin, Mail, Copy, Check } from '@lucide/astro';
+import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
+import ThemePicker from '../components/ThemePicker.astro';
+import Telemetry from '../components/Telemetry.astro';
+import { featured } from '../projects';
+import { ArrowLeft, ExternalLink } from '@lucide/astro';
+
+const github = 'https://github.com/Aryankpoor';
+const email = 'aryankap.hatbox791@simplelogin.fr';
+const profiles = [
+  { name: 'GitHub', href: github, icon: faGithub.icon },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/aryankapoor19/', icon: faLinkedin.icon },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aryan Kapoor</title>
+    <meta name="description" content="Aryan Kapoor’s portfolio of web applications, cloud systems and custom hardware." />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('palette');
+        document.documentElement.dataset.theme = theme || 'prism';
+      } catch {}
+    </script>
+  </head>
+  <body id="top">
+    <main class="wrap">
+      <section class="intro" aria-labelledby="name">
+        <div class="topline">
+          <div class="place"><MapPin size={16} /> Noida, India</div>
+          <ThemePicker />
+        </div>
+        <h1 id="name" aria-label="Aryan Kapoor">
+          Aryan
+          <span class="art"><img src="/iris.webp" width="1152" height="768" alt="" fetchpriority="high" /></span>
+          <span>Kapoor<span class="period">.</span></span>
+        </h1>
+        <div class="profile">
+          <p>I build websites, webapps, and PCBs. I’m studying computer science at VIT Chennai.</p>
+          <div class="socials">
+            {profiles.map(({ name, href, icon }) => (
+              <a href={href}>
+                <svg width="20" height="20" viewBox={`0 0 ${icon[0]} ${icon[1]}`} fill="currentColor" aria-hidden="true">
+                  <path d={String(icon[4])} />
+                </svg>
+                {name}
+              </a>
+            ))}
+            <div class="email">
+              <a href={`mailto:${email}`} aria-label="Email Aryan" title="Email Aryan">
+                <Mail size={21} />
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="featured-title">
+        <h2 id="featured-title">Featured projects</h2>
+        <div class="grid">
+          {featured.map((project) => (
+            <div class="project">
+              <a class="card" href={`#project/${project.id}`} id={`open-${project.id}`} aria-controls={`project-${project.id}`}>
+                <div class="cover">
+                  {project.cover ? <img src={project.cover} width="900" height="600" alt="" /> : project.id === 'telemetry' ? <Telemetry /> : (
+                    <div class={`poster ${project.id}`} aria-hidden="true">
+                      {project.id === 'welp' && <div class="bill"><b>Welp</b><span>Invoice</span><i></i><strong>Paid</strong></div>}
+                      {project.id === 'songs' && <div class="waves">
+                        {Array.from({ length: 39 }, (_, n) => (
+                          <i style={{ height: (15 + Math.abs(Math.sin(n * .24) * Math.cos(n * .7)) * 85) + '%' }}></i>
+                        ))}
+                      </div>}
+                      {project.id === 'invogen' && <div class="terminal"><i></i><b>$ invogen</b><span>✓ invoice.pdf</span></div>}
+                    </div>
+                  )}
+                </div>
+                <div class="info">
+                  <h3>{project.name}<Plus aria-hidden="true" size={19} /></h3>
+                  <p>{project.summary}</p>
+                </div>
+              </a>
+            </div>
+          ))}
+        </div>
+        {featured.map((project) => (
+          <article class="project-page" id={`project-${project.id}`} data-project={project.id} hidden>
+            <a class="back" href="#projects"><ArrowLeft size={17} /> All projects</a>
+            <header class="project-heading">
+              <div class="stack">{project.stack}</div>
+              <a href={`${github}/${project.repo}`} target="_blank" rel="noreferrer">Repository <ExternalLink size={15} /></a>
+            </header>
+            <h2>{project.name}</h2>
+            <p class="readme-status" role="status">Loading the latest README…</p>
+            <div class="readme-content"></div>
+          </article>
+        ))}
+      </section>
+
+      <section class="commits" aria-labelledby="commits-title">
+        <div class="commit-header">
+          <div>
+            <h2 id="commits-title">Latest public commits</h2>
+            <p class="commit-status" role="status">Checking GitHub…</p>
+          </div>
+          <button class="refresh-commits" id="refresh-commits" type="button">Refresh</button>
+        </div>
+        <ol id="commit-list"></ol>
+      </section>
+
+      <section class="bio">
+        <h2>Experience</h2>
+        <div>
+          <h3>The Hack Foundation</h3>
+          <div class="role">Junior Operations Associate · 2024–2025</div>
+          <p>I built Airtable automations and helped teen-led nonprofits get set up, from onboarding to donation matching.</p>
+        </div>
+      </section>
+    </main>
+    <script>
+      const copyButton = document.querySelector<HTMLButtonElement>('#copy')!;
+      const status = document.querySelector<HTMLElement>('.email [role="status"]')!;
+      let reset: number;
+      copyButton.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(document.querySelector('.email a')!.textContent!.trim());
+          status.textContent = 'Copied';
+          copyButton.classList.add('done');
+        } catch {
+          status.textContent = 'Select the address to copy it manually.';
+        }
+        clearTimeout(reset);
+        reset = window.setTimeout(() => {
+          copyButton.classList.remove('done');
+          status.textContent = '';
+        }, 2600);
+      });
+    </script>
+    <script>
+      import { marked } from 'marked';
+      import DOMPurify from 'dompurify';
+
+      const projects = [...document.querySelectorAll<HTMLElement>('[data-project]')];
+      const intro = document.querySelector<HTMLElement>('.intro')!;
+      const projectGrid = document.querySelector<HTMLElement>('#projects')!;
+      const experience = document.querySelector<HTMLElement>('.bio')!;
+      const commits = document.querySelector<HTMLElement>('.commits')!;
+      const repoDetails = new Map([
+        ['telemetry', ['sensor-telemetry-dashboard', 'master']],
+        ['tcg', ['tcgnow', 'master']],
+        ['macropad', ['macropad', 'master']],
+        ['welp', ['welp', 'main']],
+        ['songs', ['Song-List-Downloader', 'main']],
+        ['invogen', ['invogen', 'master']],
+      ]);
+
+      async function renderReadme(slug: string) {
+        const page = projects.find((item) => item.dataset.project === slug);
+        const repo = repoDetails.get(slug);
+        if (!page || !repo || page.dataset.loaded === 'true') return;
+        const status = page.querySelector<HTMLElement>('.readme-status')!;
+        try {
+          const [name, branch] = repo;
+          const rawBase = `https://raw.githubusercontent.com/Aryankpoor/${name}/${branch}/`;
+          const response = await fetch(`${rawBase}README.md`, { headers: { Accept: 'text/plain' } });
+          if (!response.ok) throw new Error(`README returned ${response.status}`);
+          const markdown = await response.text();
+          const html = await marked.parse(markdown, {
+            async: true,
+            walkTokens(token) {
+              if ((token.type === 'link' || token.type === 'image') && token.href) {
+                token.href = new URL(token.href, rawBase).href;
+              }
+            },
+          });
+          page.querySelector<HTMLElement>('.readme-content')!.innerHTML = DOMPurify.sanitize(html);
+          status.remove();
+          page.dataset.loaded = 'true';
+        } catch {
+          status.textContent = 'The project README is temporarily unavailable. Open the repository to read it.';
+        }
+      }
+
+      function showRoute() {
+        const slug = location.hash.startsWith('#project/') ? location.hash.slice('#project/'.length) : '';
+        const active = projects.find((item) => item.dataset.project === slug);
+        for (const section of [intro, projectGrid, experience, commits]) section.hidden = Boolean(active);
+        for (const page of projects) page.hidden = page !== active;
+        if (active) {
+          void renderReadme(slug);
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+      }
+      window.addEventListener('hashchange', showRoute);
+      showRoute();
+
+      const commitList = document.querySelector<HTMLOListElement>('#commit-list')!;
+      const commitStatus = document.querySelector<HTMLElement>('.commit-status')!;
+      const refreshButton = document.querySelector<HTMLButtonElement>('#refresh-commits')!;
+      let refreshing = false;
+      async function fetchLatestCommits() {
+        const search = await fetch('https://api.github.com/search/commits?q=author:Aryankpoor&sort=committer-date&order=desc&per_page=5', {
+          headers: { Accept: 'application/vnd.github+json' },
+        });
+        if (search.ok) {
+          const result = await search.json() as { items: Array<{ sha: string; html_url: string; commit: { message: string; committer?: { date?: string } }; repository: { full_name: string } }> };
+          return result.items.map((item) => ({
+            sha: item.sha,
+            url: item.html_url,
+            message: item.commit.message,
+            repo: item.repository.full_name,
+            date: item.commit.committer?.date ?? '',
+          }));
+        }
+        const activity = await fetch('https://api.github.com/users/Aryankpoor/events/public?per_page=100', {
+        headers: { Accept: 'application/vnd.github+json' },
+        });
+        if (!activity.ok) throw new Error('Public commit feed unavailable');
+        const events = await activity.json() as Array<{
+          type: string;
+          created_at: string;
+          repo: { name: string };
+          payload: { commits?: Array<{ sha: string; message: string }> };
+        }>;
+        return events.filter((event) => event.type === 'PushEvent')
+          .flatMap((event) => (event.payload.commits ?? []).map((commit) => ({
+            ...commit,
+            repo: event.repo.name,
+            date: event.created_at,
+            url: `https://github.com/${event.repo.name}/commit/${commit.sha}`,
+          })))
+          .slice(0, 5);
+      }
+
+      async function updateCommits() {
+        if (refreshing) return;
+        refreshing = true;
+        refreshButton.disabled = true;
+        commitStatus.textContent = commitList.children.length ? 'Checking for updates…' : 'Checking GitHub…';
+        try {
+          const latest = await fetchLatestCommits();
+          if (!latest.length) {
+            commitStatus.textContent = 'No recent public commits are available.';
+            return;
+          }
+          const cards = document.createDocumentFragment();
+          for (const commit of latest) {
+            const item = document.createElement('li');
+            const link = document.createElement('a');
+            const message = document.createElement('span');
+            const meta = document.createElement('small');
+            const arrow = document.createElement('span');
+            arrow.className = 'commit-arrow';
+            arrow.setAttribute('aria-hidden', 'true');
+            arrow.textContent = '↗';
+            link.href = commit.url;
+            link.target = '_blank';
+            link.rel = 'noreferrer';
+            message.textContent = commit.message.split('\n')[0];
+            meta.textContent = `${commit.repo} · ${new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(new Date(commit.date))}`;
+            link.append(message, meta, arrow);
+            item.append(link);
+            cards.append(item);
+          }
+          commitList.replaceChildren(cards);
+          commitStatus.textContent = `Updated ${new Intl.DateTimeFormat('en', { hour: 'numeric', minute: '2-digit' }).format(new Date())}`;
+        } catch {
+          commitStatus.textContent = commitList.children.length
+            ? 'Couldn’t refresh. Showing the last update.'
+            : 'Recent public commits could not be loaded right now.';
+        } finally {
+          refreshing = false;
+          refreshButton.disabled = false;
+        }
+      }
+
+      refreshButton.addEventListener('click', () => void updateCommits());
+      void updateCommits();
+      window.setInterval(() => {
+        if (!document.hidden) void updateCommits();
+      }, 5 * 60 * 1000);
+    </script>
+  </body>
+</html>

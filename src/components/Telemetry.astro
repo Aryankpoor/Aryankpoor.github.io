@@ -1,0 +1,51 @@
+---
+import { Thermometer, Droplets } from '@lucide/astro';
+
+const curve = 'M0 46Q10 44 18 33T35 32T55 35T72 28T87 36T102 26T121 12T140 25T157 33T172 41T192 34T210 30T230 19T249 17T271 25T295 8';
+---
+<div class="instrument" aria-hidden="true">
+  <div class="display">
+    <div class="metrics">
+      <div><span><Thermometer size={14} /> Temperature</span>24.8<small>°C</small></div>
+      <div><span><Droplets size={14} /> Humidity</span>62<small>%</small></div>
+    </div>
+    <svg viewBox="0 0 300 70" fill="none">
+      <defs>
+        <linearGradient id="fill" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="#40edc1" stop-opacity=".32" />
+          <stop offset="1" stop-color="#40edc1" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path d="M0 12H300 M0 35H300 M0 58H300" stroke="#ffffff20" stroke-dasharray="3 3" />
+      <path d="M0 50Q15 53 30 43T55 47T80 51T110 40T138 49T166 50T194 45T224 47T251 36T275 39T295 30" stroke="#8395ff" stroke-width="2" />
+      <path d={curve + ' V70 H0 Z'} fill="url(#fill)" />
+      <path d={curve} stroke="#50efc0" stroke-width="2.3" />
+      <circle cx="295" cy="8" r="5" fill="#51efc1" stroke="#51efc133" stroke-width="6" />
+    </svg>
+  </div>
+</div>
+<style>
+  .instrument {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse at 80% 5%, #16655f, transparent 64%), linear-gradient(120deg, #10182d, #111c29 50%, #083e43);
+    container-type: inline-size;
+  }
+  .display {
+    width: 81%;
+    border: 1px solid #ffffff30;
+    border-radius: 4cqw;
+    background: linear-gradient(115deg, #1a2a3a, #0d1624);
+    box-shadow: 0 6cqw 9cqw #0005, inset 0 1px #ffffff10;
+    padding: 5cqw;
+    color: #f5f9ff;
+  }
+  .metrics { display: grid; grid-template-columns: 1fr 1fr; font-size: 7cqw; font-weight: 550; letter-spacing: -.04em; margin-bottom: 3cqw; }
+  span { display: flex; align-items: center; gap: 1cqw; font-size: 3.2cqw; color: #cbd6e2; font-weight: 450; letter-spacing: 0; margin-bottom: 1cqw; }
+  small { font-size: 5cqw; padding-left: 2px; }
+  span svg { width: 3.8cqw; height: 3.8cqw; color: #52efc3; }
+  .metrics div + div svg { color: #9caaff; }
+  .display > svg { display: block; width: 100%; overflow: visible; }
+</style>

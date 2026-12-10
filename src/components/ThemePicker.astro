@@ -1,0 +1,114 @@
+---
+import { Check, Palette } from '@lucide/astro';
+
+const themes = [
+  ['violet', 'Violet', '#8050ee'],
+  ['cobalt', 'Cobalt', '#2161ef'],
+  ['mint', 'Mint', '#109a73'],
+  ['ember', 'Ember', '#d95029'],
+  ['prism', 'Prism', 'conic-gradient(#f24b83, #ffb52c, #1cc6aa, #5585ff, #a246ee, #f24b83)'],
+  ['ink', 'Ink', '#262433'],
+  ['midnight', 'Midnight', '#183959'],
+  ['pine', 'Pine', '#174e44'],
+  ['cinder', 'Cinder', '#643422'],
+  ['plum', 'Plum', '#572752'],
+];
+---
+<div class="picker">
+  <button id="palette" aria-label="Choose color theme" title="Color theme" aria-expanded="false" aria-controls="themes">
+    <Palette size={20} strokeWidth={1.8} />
+  </button>
+  <div id="themes" role="group" aria-label="Color theme" hidden>
+    {['Light', 'Dark'].map((label, row) => (
+      <fieldset>
+        <legend>{label}</legend>
+        {themes.slice(row * 5, row * 5 + 5).map(([id, name, color]) => (
+      <button data-color={id} title={name} aria-pressed="false">
+        <span style={{ background: color }}><Check size={15} strokeWidth={3} /></span>
+        {name}
+      </button>
+        ))}
+      </fieldset>
+    ))}
+  </div>
+</div>
+<script>
+  const trigger = document.querySelector<HTMLButtonElement>('#palette')!;
+  const menu = document.querySelector<HTMLElement>('#themes')!;
+  const options = menu.querySelectorAll<HTMLButtonElement>('[data-color]');
+
+  function showMenu(open: boolean) {
+    menu.hidden = !open;
+    trigger.setAttribute('aria-expanded', String(open));
+    if (open) {
+      const current = document.documentElement.dataset.theme || 'prism';
+      for (const option of options) {
+        option.setAttribute('aria-pressed', String(option.dataset.color === current));
+      }
+      menu.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus();
+    }
+  }
+
+  trigger.addEventListener('click', () => showMenu(menu.hidden));
+  for (const option of options) {
+    option.addEventListener('click', () => {
+      const theme = option.dataset.color!;
+      document.documentElement.dataset.theme = theme;
+      try {
+        localStorage.setItem('palette', theme);
+      } catch {
+        // The current visit still works when storage is disabled.
+      }
+      showMenu(false);
+      trigger.focus({ preventScroll: true });
+    });
+  }
+  function dismissOutside(event: Event) {
+    if (!menu.hidden && event.target instanceof Node && !trigger.parentElement!.contains(event.target)) {
+      showMenu(false);
+    }
+  }
+  document.addEventListener('click', dismissOutside);
+  document.addEventListener('focusin', dismissOutside);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !menu.hidden) {
+      showMenu(false);
+      trigger.focus({ preventScroll: true });
+    }
+  });
+</script>
+<style>
+  .picker { position: relative; }
+  #palette {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  #palette:hover, #palette[aria-expanded="true"] { color: var(--accent); border-color: currentColor; }
+  #themes:not([hidden]) {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    top: calc(100% + 10px);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--surface) 86%, transparent);
+    backdrop-filter: blur(24px);
+    box-shadow: 0 14px 44px #16102e1a;
+  }
+  fieldset { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: none; padding: 0; margin: 0; width: min(320px, 81vw); min-width: 0; }
+  legend { font-weight: 600; font-size: .875rem; padding: 6px 7px; }
+  #themes button { display: grid; justify-items: center; gap: 5px; font-size: clamp(.67rem, 3vw, .8rem); padding: 8px 0; border-radius: 12px; }
+  #themes button:hover, #themes [aria-pressed="true"] { background: var(--soft); }
+  span { display: grid; place-items: center; border-radius: 50%; width: 24px; height: 24px; color: white; box-shadow: inset 0 0 0 1px #8885; }
+  [aria-pressed="false"] svg { visibility: hidden; }
+  svg { display: block; }
+</style>
