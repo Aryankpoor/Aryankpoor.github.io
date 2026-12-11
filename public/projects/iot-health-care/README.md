@@ -2,7 +2,13 @@
 
 > A compact sensor kit designed to monitor heart rate, blood oxygen saturation, ECG, and body temperature.
 
-**Breadcrumbs:** ESP32-C3 Mini · MAX30102 · AD8232 · TMP117 · Embedded C/C++ · I²C · Analog ECG · Custom PCB · IoT
+<p align="center">
+  <img src="https://img.shields.io/badge/ESP32-C3-controller-E7352C?style=for-the-badge&logo=espressif&logoColor=white" alt="ESP32-C3 controller" />
+  <img src="https://img.shields.io/badge/MAX30102-heart%20rate%20%2F%20SpO%E2%82%82-C0392B?style=for-the-badge&logoColor=white" alt="MAX30102 heart rate / SpO₂" />
+  <img src="https://img.shields.io/badge/AD8232-ECG-6F42C1?style=for-the-badge&logoColor=white" alt="AD8232 ECG" />
+  <img src="https://img.shields.io/badge/TMP117-temperature-E67E22?style=for-the-badge&logoColor=white" alt="TMP117 temperature" />
+  <img src="https://img.shields.io/badge/Custom-PCB-2E7D32?style=for-the-badge&logoColor=white" alt="Custom PCB" />
+</p>
 
 ## Purpose
 
