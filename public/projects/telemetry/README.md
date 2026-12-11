@@ -2,7 +2,14 @@
 
 > A cloud-connected sensor system that turns temperature and humidity readings into a live, traceable dashboard.
 
-**Breadcrumbs:** Raspberry Pi 5 · DHT11 · Python · AWS IoT Core · MQTT over TLS · AWS Lambda · DynamoDB · Amazon S3 · API Gateway · Next.js 15 · TypeScript · Vercel
+<p align="center">
+  <img src="https://img.shields.io/badge/AWS-IoT%20Core-FF9900?style=for-the-badge&logo=amazon-aws&logoColor=white" alt="AWS IoT Core" />
+  <img src="https://img.shields.io/badge/Next.js-15-000000?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js 15" />
+  <img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5.x" />
+  <img src="https://img.shields.io/badge/Raspberry%20Pi-5-A22846?style=for-the-badge&logo=raspberry-pi&logoColor=white" alt="Raspberry Pi 5" />
+  <img src="https://img.shields.io/badge/MQTT-TLS-660066?style=for-the-badge&logo=mqtt&logoColor=white" alt="MQTT TLS" />
+  <img src="https://img.shields.io/badge/Vercel-deployed-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel deployed" />
+</p>
 
 ![Technology stack: AWS IoT Core, Next.js, TypeScript, Raspberry Pi 5, MQTT over TLS, and Vercel](https://img.shields.io/badge/AWS-IoT%20Core-FF9900?style=for-the-badge&logo=amazon-aws&logoColor=white) ![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js) ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white) ![Raspberry Pi](https://img.shields.io/badge/Raspberry%20Pi-5-A22846?style=for-the-badge&logo=raspberry-pi&logoColor=white) ![MQTT TLS](https://img.shields.io/badge/MQTT-TLS-660066?style=for-the-badge&logo=mqtt&logoColor=white)
 
