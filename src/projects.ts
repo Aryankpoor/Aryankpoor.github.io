@@ -10,6 +10,7 @@ export const featured = [
     heading: 'What happens when the sensor goes offline?',
     story: 'A Raspberry Pi 5 sends readings from a DHT11 sensor to AWS IoT Core over MQTT. Lambda checks the temperature threshold and saves the latest state in DynamoDB. The dashboard shows when the device last reported, so an old value never looks like a fresh reading.',
     detail: 'I keep the full history in S3. The dashboard can fetch a single current reading for the overview and load the longer series separately for the charts.',
+    readme: '/projects/telemetry/README.md',
   },
   {
     id: 'tcg',
@@ -22,6 +23,7 @@ export const featured = [
     heading: 'Which cards appear in every selected set?',
     story: 'I built a collection explorer for cricket, football and WWE cards. Collectors can filter by season, browse a checklist and compare sets side by side.',
     detail: 'Neo4j connects each collection to its cards. The comparison query matches names across sets while keeping the original numbers, rarities and positions visible for each appearance.',
+    readme: '/projects/tcg/README.md',
   },
   {
     id: 'macropad',
@@ -34,6 +36,7 @@ export const featured = [
     heading: 'From a click in the browser to a physical key',
     story: 'I built a five-by-four switch matrix around a removable Raspberry Pi Pico H. The board acts as a USB keyboard and media controller, so one key can take a screenshot, change the volume or launch an app.',
     detail: 'The browser editor mirrors the physical layout. Select a key, assign an action and preview the generated CircuitPython file before saving it to the board.',
+    readme: '/projects/macropad/README.md',
   },
   {
     id: 'welp',
@@ -46,6 +49,7 @@ export const featured = [
     heading: 'From a customer record to a sent invoice',
     story: 'I built Welp around a repeat task. When a customer comes back, their details are already there. Pick their name, add line items and send the invoice from the dashboard.',
     detail: 'The same workspace keeps a history of previous invoices. A saved bill can be reopened, downloaded or sent by email.',
+    readme: '/projects/welp/README.md',
   },
   {
     id: 'songs',
@@ -58,6 +62,7 @@ export const featured = [
     heading: 'Making uncertain matches visible',
     story: 'Spreadsheets can list the same track under different column names. The app lets you check the title and artist mapping before the batch starts.',
     detail: 'I added a review panel for ambiguous results and failed searches. It keeps the rows that need a decision together while the rest of the batch progresses.',
+    readme: '/projects/songs/README.md',
   },
   {
     id: 'invogen',
@@ -70,5 +75,6 @@ export const featured = [
     heading: 'An invoice without leaving the terminal',
     story: 'For a one-off invoice, I wanted a short path from entering the details to saving a file. Invogen asks for the billing information at the command line.',
     detail: 'The Rust program lays out the document with printpdf and writes a PDF locally. That keeps the whole workflow in one tool.',
+    readme: '/projects/invogen/README.md',
   },
 ];
