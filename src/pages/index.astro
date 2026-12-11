@@ -150,18 +150,10 @@ const profiles = [
 
       const projects = [...document.querySelectorAll<HTMLElement>('[data-project]')];
       const intro = document.querySelector<HTMLElement>('.intro')!;
-      const projectGrid = document.querySelector<HTMLElement>('#projects')!;
+      const projectGrid = document.querySelector<HTMLElement>('.grid')!;
+      const featuredTitle = document.querySelector<HTMLElement>('#featured-title')!;
       const experience = document.querySelector<HTMLElement>('.bio')!;
       const commits = document.querySelector<HTMLElement>('.commits')!;
-      const repoDetails = new Map([
-        ['telemetry', ['sensor-telemetry-dashboard', 'master']],
-        ['tcg', ['tcgnow', 'master']],
-        ['macropad', ['macropad', 'master']],
-        ['welp', ['welp', 'main']],
-        ['songs', ['Song-List-Downloader', 'main']],
-        ['invogen', ['invogen', 'master']],
-      ]);
-
     async function renderReadme(slug: string) {
       const page = projects.find((item) => item.dataset.project === slug);
       if (!page || page.dataset.loaded === 'true') return;
@@ -203,7 +195,7 @@ const profiles = [
       function showRoute() {
         const slug = location.hash.startsWith('#project/') ? location.hash.slice('#project/'.length) : '';
         const active = projects.find((item) => item.dataset.project === slug);
-        for (const section of [intro, projectGrid, experience, commits]) section.hidden = Boolean(active);
+        for (const section of [intro, projectGrid, featuredTitle, experience, commits]) section.hidden = Boolean(active);
         for (const page of projects) page.hidden = page !== active;
         if (active) {
           void renderReadme(slug);
