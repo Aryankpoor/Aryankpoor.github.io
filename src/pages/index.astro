@@ -72,7 +72,7 @@ const profiles = [
               <a class="card" href={`#project/${project.id}`} id={`open-${project.id}`} aria-controls={`project-${project.id}`}>
                 <div class="cover">
                   {project.cover ? <img src={project.cover} width="900" height="600" alt="" /> : project.id === 'telemetry' ? <Telemetry /> : (
-                    <div class={`poster ${project.id}`} aria-hidden="true">
+                    <div class={`poster ${project.id}`} aria-hidden="true"> 
                       {project.id === 'welp' && <div class="bill"><b>Welp</b><span>Invoice</span><i></i><strong>Paid</strong></div>}
                       {project.id === 'songs' && <div class="waves">
                         {Array.from({ length: 39 }, (_, n) => (
@@ -92,7 +92,7 @@ const profiles = [
           ))}
         </div>
         {featured.map((project) => (
-          <article class="project-page" id={`project-${project.id}`} data-project={project.id} hidden>
+          <article class="project-page" id={`project-${project.id}`} data-project={project.id} data-readme={project.readme} hidden>
             <a class="back" href="#projects"><ArrowLeft size={17} /> All projects</a>
             <header class="project-heading">
               <div class="stack">{project.stack}</div>
