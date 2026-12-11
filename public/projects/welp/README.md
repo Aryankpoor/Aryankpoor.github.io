@@ -2,7 +2,13 @@
 
 > A browser-based workspace for customer records, invoice creation, and billing history.
 
-**Breadcrumbs:** Next.js · React · TypeScript · Drizzle ORM · Clerk · SQL database · Vercel
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-web-000000?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js web" />
+  <img src="https://img.shields.io/badge/TypeScript-app-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript app" />
+  <img src="https://img.shields.io/badge/Drizzle-ORM-C5F74F?style=for-the-badge&logo=drizzle&logoColor=black" alt="Drizzle ORM" />
+  <img src="https://img.shields.io/badge/Clerk-auth-6C47FF?style=for-the-badge&logo=clerk&logoColor=white" alt="Clerk auth" />
+  <img src="https://img.shields.io/badge/SQL-database-4479A1?style=for-the-badge&logo=postgresql&logoColor=white" alt="SQL database" />
+</p>
 
 ## Overview
 
