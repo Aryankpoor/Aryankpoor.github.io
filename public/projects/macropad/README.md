@@ -2,7 +2,13 @@
 
 > A custom 5 × 4, 20-key USB macropad with editable firmware and a visual browser configurator.
 
-**Breadcrumbs:** Raspberry Pi Pico H · CircuitPython · `keypad.KeyMatrix` · USB HID · Consumer Control · HTML · CSS · JavaScript · File System Access API
+<p align="center">
+  <img src="https://img.shields.io/badge/Raspberry%20Pi-Pico%20H-C51A4A?style=for-the-badge&logo=raspberrypi&logoColor=white" alt="Raspberry Pi Pico H" />
+  <img src="https://img.shields.io/badge/CircuitPython-firmware-6644AA?style=for-the-badge&logo=circuitpython&logoColor=white" alt="CircuitPython firmware" />
+  <img src="https://img.shields.io/badge/USB-HID-2563EB?style=for-the-badge&logo=usb&logoColor=white" alt="USB HID" />
+  <img src="https://img.shields.io/badge/Keys-20-16A34A?style=for-the-badge&logoColor=white" alt="Keys 20" />
+  <img src="https://img.shields.io/badge/HTML%20CSS%20JS-Configurator-E34F26?style=for-the-badge&logoColor=white" alt="HTML CSS JS Configurator" />
+</p>
 
 ## Overview
 
