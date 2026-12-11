@@ -2,7 +2,13 @@
 
 > I turn a CSV or Excel track list into a local audio library, with review tools for uncertain matches.
 
-**Breadcrumbs:** Python 3.14 · Windows · Tkinter · CSV · Excel / XLSX · YouTube search · FFmpeg · Node.js · PyInstaller
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.14-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.14" />
+  <img src="https://img.shields.io/badge/Windows-desktop-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows desktop" />
+  <img src="https://img.shields.io/badge/CSV-Excel%20XLSX-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white" alt="CSV Excel XLSX" />
+  <img src="https://img.shields.io/badge/FFmpeg-audio-007808?style=for-the-badge&logo=ffmpeg&logoColor=white" alt="FFmpeg audio" />
+  <img src="https://img.shields.io/badge/PyInstaller-portable%20app-E9A03B?style=for-the-badge&logoColor=white" alt="PyInstaller portable app" />
+</p>
 
 ## Why I built it
 
