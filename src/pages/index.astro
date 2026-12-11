@@ -162,32 +162,43 @@ const profiles = [
         ['invogen', ['invogen', 'master']],
       ]);
 
-      async function renderReadme(slug: string) {
-        const page = projects.find((item) => item.dataset.project === slug);
-        const repo = repoDetails.get(slug);
-        if (!page || !repo || page.dataset.loaded === 'true') return;
-        const status = page.querySelector<HTMLElement>('.readme-status')!;
-        try {
-          const [name, branch] = repo;
-          const rawBase = `https://raw.githubusercontent.com/Aryankpoor/${name}/${branch}/`;
-          const response = await fetch(`${rawBase}README.md`, { headers: { Accept: 'text/plain' } });
-          if (!response.ok) throw new Error(`README returned ${response.status}`);
-          const markdown = await response.text();
-          const html = await marked.parse(markdown, {
-            async: true,
-            walkTokens(token) {
-              if ((token.type === 'link' || token.type === 'image') && token.href) {
-                token.href = new URL(token.href, rawBase).href;
-              }
-            },
-          });
-          page.querySelector<HTMLElement>('.readme-content')!.innerHTML = DOMPurify.sanitize(html);
-          status.remove();
-          page.dataset.loaded = 'true';
-        } catch {
-          status.textContent = 'The project README is temporarily unavailable. Open the repository to read it.';
-        }
+    async function renderReadme(slug: string) {
+      const page = projects.find((item) => item.dataset.project === slug);
+      if (!page || page.dataset.loaded === 'true') return;
+
+      const status = page.querySelector<HTMLElement>('.readme-status')!;
+      const readmeUrl = page.dataset.readme;
+
+      if (!readmeUrl) {
+        status.textContent = 'README is not configured for this project yet.';
+        return;
       }
+
+      try {
+        const response = await fetch(readmeUrl);
+        if (!response.ok) throw new Error(`README returned ${response.status}`);
+
+        const markdown = await response.text();
+        const baseUrl = new URL(readmeUrl, window.location.origin);
+
+        const html = await marked.parse(markdown, {
+          async: true,
+          walkTokens(token) {
+            if ((token.type === 'link' || token.type === 'image') && token.href) {
+              token.href = new URL(token.href, baseUrl).href;
+            }
+          },
+        });
+
+        page.querySelector<HTMLElement>('.readme-content')!.innerHTML =
+          DOMPurify.sanitize(html);
+
+        status.remove();
+        page.dataset.loaded = 'true';
+      } catch {
+        status.textContent = 'The project README is temporarily unavailable.';
+      }
+    }
 
       function showRoute() {
         const slug = location.hash.startsWith('#project/') ? location.hash.slice('#project/'.length) : '';
