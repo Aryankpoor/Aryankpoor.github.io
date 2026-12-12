@@ -49,6 +49,7 @@ export async function deliverContactMessage(value: unknown): Promise<{ status: n
     '',
     `Name: ${fields.name}`,
     `Company / designation: ${fields.company}`,
+    `Email: ${fields.email}`,
   ].join('\n');
 
   try {
