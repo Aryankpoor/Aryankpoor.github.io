@@ -185,6 +185,7 @@ h1 {
 .readme-content ul, .readme-content ol { padding-left: 1.5em; }
 .readme-content li + li { margin-top: .4em; }
 .readme-content img { max-width: 100%; height: auto; border-radius: 12px; margin-block: 1.25em; }
+.readme-content img[src*="img.shields.io"] { display: inline-block; width: auto; height: 28px; max-width: 100%; border-radius: 4px; margin: 0 4px 4px 0; vertical-align: middle; }
 .readme-content pre { overflow-x: auto; padding: 20px; border-radius: 14px; background: var(--soft); font: .9rem/1.6 ui-monospace, monospace; }
 .readme-content code { font: .9em ui-monospace, monospace; background: var(--soft); border-radius: 4px; padding: .12em .3em; }
 .readme-content pre code { background: transparent; padding: 0; }

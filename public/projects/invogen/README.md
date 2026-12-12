@@ -2,7 +2,11 @@
 
 > Create a simple invoice PDF from an interactive Rust command-line session.
 
-**Breadcrumbs:** Rust · Cargo · `printpdf` · PDF · Command line
+<p align="center">
+  <img src="https://img.shields.io/badge/Rust-CLI-000000?style=for-the-badge&logo=rust&logoColor=white" alt="Rust CLI" />
+  <img src="https://img.shields.io/badge/Cargo-build-DEA584?style=for-the-badge&logo=rust&logoColor=black" alt="Cargo build" />
+  <img src="https://img.shields.io/badge/printpdf-PDF-B31B1B?style=for-the-badge&logoColor=white" alt="printpdf PDF" />
+</p>
 
 ## Overview
 
