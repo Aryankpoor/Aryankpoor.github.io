@@ -11,7 +11,6 @@ import { ArrowLeft, ExternalLink } from '@lucide/astro';
 
 const github = 'https://github.com/Aryankpoor';
 const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '/api/contact';
-const resumeEndpoint = import.meta.env.PUBLIC_RESUME_ENDPOINT || '/api/resume';
 const profiles = [
   { name: 'GitHub', href: github, icon: faGithub.icon },
   { name: 'LinkedIn', href: 'https://www.linkedin.com/in/aryankapoor19/', icon: faLinkedin.icon },
@@ -121,7 +120,7 @@ const profiles = [
       </section>
 
       <section class="contact-actions" aria-label="More ways to connect">
-        <a class="action-button" href={resumeEndpoint}>Download resume</a>
+        <a class="action-button" href="/aryankapoor_resume.pdf" download="Aryan-Kapoor-Resume.pdf">Download resume</a>
         <button class="action-button action-button-primary" id="open-contact" type="button">Talk to me</button>
       </section>
       <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-title">
