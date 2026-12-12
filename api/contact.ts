@@ -40,7 +40,7 @@ export default async function handler(req: Request, res: Response) {
     !name || name.length > 120 ||
     !company || company.length > 160 ||
     !message || message.length > 5000 ||
-    !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || email.length > 254
+    !/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email) || email.length > 254
   ) {
     return sendJson(res, 400, { error: 'Please complete each field with a valid email address.' });
   }
@@ -63,7 +63,7 @@ export default async function handler(req: Request, res: Response) {
         to: [recipient],
         reply_to: email,
         subject: 'New message from your portfolio',
-        text: [message, '', `Name: ${name}`, `Company / designation: ${company}`, `Email: ${email}`].join('\\n'),
+        text: [message, '', `Name: ${name}`, `Company / designation: ${company}`, `Email: ${email}`].join('\n'),
       }),
     });
 
