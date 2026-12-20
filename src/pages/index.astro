@@ -9,6 +9,10 @@ import Telemetry from '../components/Telemetry.astro';
 import { featured } from '../projects';
 import { ArrowLeft, ExternalLink } from '@lucide/astro';
 
+const canonical = 'https://aryankap.com/';
+const title = 'Aryan Kapoor — Developer & Personal Portfolio';
+const description = 'Aryan Kapoor is a computer science student at VIT Chennai building websites, web applications and custom hardware. Explore projects and experience.';
+const profileData = { '@context': 'https://schema.org', '@type': 'ProfilePage', url: canonical, mainEntity: { '@type': 'Person', '@id': canonical + '#person', name: 'Aryan Kapoor', url: canonical, sameAs: ['https://github.com/Aryankpoor', 'https://www.linkedin.com/in/aryankapoor19/'], description } };
 const github = 'https://github.com/Aryankpoor';
 const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '/api/contact';
 const profiles = [
@@ -22,8 +26,17 @@ const profiles = [
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Aryan Kapoor</title>
-    <meta name="description" content="Aryan Kapoor’s portfolio of web applications, cloud systems and custom hardware." />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(profileData)} />
     <script is:inline>
       try {
         const theme = localStorage.getItem('palette');
@@ -63,7 +76,7 @@ const profiles = [
         <div class="grid">
           {featured.map((project) => (
             <div class="project">
-              <a class="card" href={`#project/${project.id}`} id={`open-${project.id}`} aria-controls={`project-${project.id}`}>
+              <a class="card" href={`/projects/${project.id}/`} id={`open-${project.id}`} aria-controls={`project-${project.id}`}>
                 <div class="cover">
                   {project.cover ? <img src={project.cover} width="900" height="600" alt="" /> : project.id === 'telemetry' ? <Telemetry /> : (
                     <div class={`poster ${project.id}`} aria-hidden="true"> 
@@ -93,6 +106,7 @@ const profiles = [
               <a href={`${github}/${project.repo}`} target="_blank" rel="noreferrer">Repository <ExternalLink size={15} /></a>
             </header>
             <h2>{project.name}</h2>
+            <p><a href={`/projects/${project.id}/`}>Permanent project page</a></p>
             <p class="readme-status" role="status">Loading the latest README…</p>
             <div class="readme-content"></div>
           </article>
@@ -235,6 +249,15 @@ const profiles = [
           void renderReadme(slug);
           window.scrollTo({ top: 0, behavior: 'instant' });
         }
+      }
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('.card[aria-controls]')) {
+        link.addEventListener('click', (event) => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          const slug = link.getAttribute('aria-controls')?.replace(/^project-/, '');
+          if (!slug) return;
+          event.preventDefault();
+          location.hash = 'project/' + slug;
+        });
       }
       window.addEventListener('hashchange', showRoute);
       showRoute();
