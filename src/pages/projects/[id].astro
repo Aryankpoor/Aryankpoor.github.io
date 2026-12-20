@@ -1,0 +1,64 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/space-grotesk';
+import '../../styles/site.css';
+import ThemePicker from '../../components/ThemePicker.astro';
+import { featured } from '../../projects';
+export function getStaticPaths() {
+  return featured.map(project => ({ params: { id: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const canonical = 'https://aryankap.com/projects/' + project.id + '/';
+const title = project.name + ' | Aryan Kapoor';
+const description = project.summary;
+const data = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: project.name, description, url: canonical, creator: { '@type': 'Person', '@id': 'https://aryankap.com/#person', name: 'Aryan Kapoor' } };
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <script type="application/ld+json" set:html={JSON.stringify(data)} />
+  <script is:inline>
+    try { document.documentElement.dataset.theme = localStorage.getItem('palette') || 'prism'; } catch {}
+  </script>
+</head>
+<body>
+  <main class="wrap">
+    <article class="project-page">
+      <div class="topline"><a class="back" href="/#projects">← All projects</a><ThemePicker /></div>
+      <header class="project-heading">
+        <div class="stack">{project.stack}</div>
+        <a href={'https://github.com/Aryankpoor/' + project.repo}>Repository ↗</a>
+      </header>
+      <h1 class="project-title">{project.name}</h1>
+      <p>{project.summary}</p>
+      {project.cover && <img src={project.cover} width="900" height="600" alt={project.name + ' project preview'} />}
+      <h2>{project.heading}</h2>
+      <p>{project.story}</p>
+      <p>{project.detail}</p>
+      {project.id === 'welp' && <p><a href="https://welp.co.in/">Try Welp — free invoice generator</a></p>}
+      <p><a href={'/#project/' + project.id}>Read the full project README</a></p>
+      <p><a href="/">More about Aryan Kapoor</a></p>
+    </article>
+  </main>
+</body>
+</html>
+<style>
+  .project-title { display: block; font-size: clamp(2.5rem, 6vw, 4.5rem); margin: 30px 0 24px; }
+  article p { margin-block: 16px; }
+  article img { margin-block: 24px; border-radius: 20px; }
+  article h2 { margin-top: 32px; }
+  article p a { text-decoration: underline; text-underline-offset: 3px; }
+</style>
