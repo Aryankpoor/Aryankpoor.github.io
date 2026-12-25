@@ -2,7 +2,7 @@
 import '@fontsource-variable/geist';
 import '@fontsource-variable/space-grotesk';
 import '../styles/site.css';
-import { Plus, MapPin } from '@lucide/astro';
+import { Plus, MapPin, Mail } from '@lucide/astro';
 import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
 import ThemePicker from '../components/ThemePicker.astro';
 import Telemetry from '../components/Telemetry.astro';
@@ -14,7 +14,6 @@ const title = 'Aryan Kapoor — Developer & Personal Portfolio';
 const description = 'Aryan Kapoor is a computer science student at VIT Chennai building websites, web applications and custom hardware. Explore projects and experience.';
 const profileData = { '@context': 'https://schema.org', '@type': 'ProfilePage', url: canonical, mainEntity: { '@type': 'Person', '@id': canonical + '#person', name: 'Aryan Kapoor', url: canonical, sameAs: ['https://github.com/Aryankpoor', 'https://www.linkedin.com/in/aryankapoor19/'], description } };
 const github = 'https://github.com/Aryankpoor';
-const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '/api/contact';
 const profiles = [
   { name: 'GitHub', href: github, icon: faGithub.icon },
   { name: 'LinkedIn', href: 'https://www.linkedin.com/in/aryankapoor19/', icon: faLinkedin.icon },
@@ -60,12 +59,15 @@ const profiles = [
           <p>I build websites, web apps, and PCBs. I’m studying computer science at VIT Chennai.</p>
           <div class="socials">
             {profiles.map(({ name, href, icon }) => (
+              <>
               <a href={href}>
                 <svg width="20" height="20" viewBox={`0 0 ${icon[0]} ${icon[1]}`} fill="currentColor" aria-hidden="true">
                   <path d={String(icon[4])} />
                 </svg>
                 {name}
               </a>
+              {name === 'GitHub' && <a href="mailto:contact@aryankap.com"><Mail size={20} aria-hidden="true" />Contact me</a>}
+              </>
             ))}
           </div>
         </div>
@@ -135,63 +137,8 @@ const profiles = [
 
       <section class="contact-actions" aria-label="More ways to connect">
         <a class="action-button" href="/aryankapoor_resume.pdf" download="Aryan-Kapoor-Resume.pdf">Download resume</a>
-        <button class="action-button action-button-primary" id="open-contact" type="button">Talk to me</button>
       </section>
-      <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-title">
-        <div class="contact-dialog-head">
-          <div>
-            <p class="eyebrow">A note to Aryan</p>
-            <h2 id="contact-title">Let’s talk.</h2>
-          </div>
-          <button class="dialog-close" id="close-contact" type="button" aria-label="Close contact form">×</button>
-        </div>
-        <form class="contact-form" id="contact-form" data-endpoint={contactEndpoint}>
-          <label>Name<input name="name" autocomplete="name" maxlength="120" required /></label>
-          <label>Company<input name="company" autocomplete="organization" maxlength="160" required /></label>
-          <label>Your email<input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
-          <label>Message<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
-          <label class="contact-trap" aria-hidden="true">Leave this field empty<input name="website" tabindex="-1" autocomplete="off" /></label>
-          <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
-          <button class="action-button action-button-primary" type="submit">Send message</button>
-        </form>
-      </dialog>
     </main>
-    <script>
-      const contactDialog = document.querySelector<HTMLDialogElement>('#contact-dialog')!;
-      const openContact = document.querySelector<HTMLButtonElement>('#open-contact')!;
-      const closeContact = document.querySelector<HTMLButtonElement>('#close-contact')!;
-      const contactForm = document.querySelector<HTMLFormElement>('#contact-form')!;
-      const contactStatus = document.querySelector<HTMLElement>('#contact-status')!;
-      openContact.addEventListener('click', () => {
-        contactDialog.showModal();
-        contactForm.querySelector<HTMLInputElement>('[name="name"]')?.focus();
-      });
-      closeContact.addEventListener('click', () => contactDialog.close());
-      contactDialog.addEventListener('click', (event) => {
-        if (event.target === contactDialog) contactDialog.close();
-      });
-      contactForm.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        const submit = contactForm.querySelector<HTMLButtonElement>('[type="submit"]')!;
-        submit.disabled = true;
-        contactStatus.textContent = 'Sending…';
-        try {
-          const response = await fetch(contactForm.dataset.endpoint!, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(Object.fromEntries(new FormData(contactForm).entries())),
-          });
-          const result = await response.json() as { message?: string; error?: string };
-          if (!response.ok) throw new Error(result.error || 'Could not send your message. Please try again.');
-          contactStatus.textContent = result.message || 'Thanks, your message is on its way.';
-          contactForm.reset();
-        } catch (error) {
-          contactStatus.textContent = error instanceof Error ? error.message : 'Could not send your message. Please try again.';
-        } finally {
-          submit.disabled = false;
-        }
-      });
-    </script>
     <script>
       import { marked } from 'marked';
       import DOMPurify from 'dompurify';

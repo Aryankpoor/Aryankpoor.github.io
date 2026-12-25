@@ -4,6 +4,3 @@
 
 [build.environment]
 NODE_VERSION = "22.23.4"
-
-[functions]
-  directory = "netlify/functions"

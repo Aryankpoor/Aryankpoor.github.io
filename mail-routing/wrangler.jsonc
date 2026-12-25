@@ -1,0 +1,21 @@
+{
+  "name": "aryankap-portfolio-mail",
+  "main": "email-worker.mjs",
+  "compatibility_date": "2026-10-01",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SENDER_LIMITS",
+        "class_name": "SenderLimit"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "SenderLimit"
+      ]
+    }
+  ]
+}
